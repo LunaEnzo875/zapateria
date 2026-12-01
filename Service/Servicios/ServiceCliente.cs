@@ -25,16 +25,19 @@ public class ServiceCliente : IClienteService
         return Result<ClienteDto>.Ok(new ClienteDto
     {
         idCliente = cliente.idCliente,
+        Dni = cliente.dni,
         Nombre = cliente.nombre,
         apellido = cliente.apellido
     });
     }
+
     public Result<ClienteDto> AltaCliente(Cliente cliente)
     {
         _ICliente.AltaCliente(cliente);
         return Result<ClienteDto>.Created(new ClienteDto
         {
             idCliente = cliente.idCliente,
+            Dni = cliente.dni,
             Nombre = cliente.nombre,
             apellido = cliente.apellido
         });

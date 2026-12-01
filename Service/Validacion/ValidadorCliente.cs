@@ -17,11 +17,11 @@ public class ValidadorCliente : AbstractValidator<ClienteDto>
         RuleFor(x => x.apellido)
             .NotEmpty().WithMessage("El apellido es obligatorio")
             .MaximumLength(50).WithMessage("El apellido no puede tener más de 50 caracteres");
-        RuleFor(x => x.idCliente)
+        RuleFor(x => x.Dni)
             .Cascade(CascadeMode.Stop)
-            .GreaterThan(0).WithMessage("El idCliente debe ser mayor que 0")
-            .Must(idCliente => _repositorioCliente.DetalleCliente(idCliente) is null)
-            .WithMessage("El idCliente ya existe en la base de datos");
+            .GreaterThan(0).WithMessage("El Dni debe ser mayor que 0")
+            .Must(dni => _repositorioCliente.DetalleClienteXIdUsuario(dni) is null)
+            .WithMessage("El Dni ya existe en la base de datos");
     }
 }
 
