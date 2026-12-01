@@ -27,15 +27,20 @@ public class Repocliente : Repo, IRepoCliente
         return _conexion.QueryFirstOrDefault<Cliente>(_queryDetalleCliente, new { idCliente });
     }
 
-    public void AltaCliente(Cliente cliente)
-    {
-        const string query = 
-        @"INSERT INTO Cliente (dni, nombre, apellido, nacimiento, correo)
-        VALUES (@dni, @nombre, @apellido, @nacimiento, @correo);
-        SELECT LAST_INSERT_ID();";
+    private static readonly string _altaCliente = @"
+    INSERT INTO Cliente (dni, nombre, apellido, nacimiento, correo)
+    VALUES (@dni, @nombre, @apellido, @nacimiento, @correo);
+    SELECT LAST_INSERT_ID();";
 
-        cliente.idCliente = _conexion.QuerySingle<int>(query, cliente);
-    }
+    public int AltaCliente(Cliente cliente)
+    => _conexion.ExecuteScalar<int>(_altaCliente, new
+    {
+        cliente.dni,
+        cliente.nombre,
+        cliente.apellido,
+        cliente.nacimiento,
+        cliente.correo
+    });
 
     private static readonly string _updateCliente = 
         @"UPDATE Cliente SET dni = @dni, nombre = @nombre, apellido = @apellido, nacimiento = @nacimiento, correo = @correo

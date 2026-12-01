@@ -6,7 +6,7 @@ public interface IRepoCliente
 {
     IEnumerable<ClienteDto> GetClientes();
     Cliente? DetalleCliente(int idCliente);
-    void AltaCliente(Cliente cliente);
+    int AltaCliente(Cliente cliente);
     void UpdateCliente(Cliente cliente, int id);
     Cliente? DetalleClienteXIdUsuario(int idUsuario);
 }

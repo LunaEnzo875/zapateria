@@ -30,8 +30,8 @@ public class RepoColor : Repo, IRepoColor
     public void AltaColor(Color color)
     {
         _conexion.Execute(_altaColor, new { 
-            unIdColor=color.idColor,
-            unNombre=color.nombre
+            color.idColor,
+            Nombre = color.nombre
          });
     }
 

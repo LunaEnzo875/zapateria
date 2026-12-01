@@ -3,14 +3,14 @@ using Core.Dto;
 using Core.IRepositorio;
 
 namespace Service.Validacion;
-public class ValidadorColor : AbstractValidator<ColorDto>
+public class ValidadorColor : AbstractValidator<Core.Entidades.Color>
 {
     private readonly IRepoColor _repositorioColor;
     public ValidadorColor(IRepoColor repositorioColor)
     {
         _repositorioColor = repositorioColor;
 
-        RuleFor(x => x.Nombre)
+        RuleFor(x => x.nombre)
             .NotEmpty().WithMessage("El nombre es obligatorio")
             .MaximumLength(50).WithMessage("El nombre no puede tener más de 50 caracteres");
         RuleFor(x => x.idColor)
