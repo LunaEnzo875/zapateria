@@ -15,24 +15,23 @@ public class RepoColor : Repo, IRepoColor
         this._ado = _ado;
     }
     private static readonly string _Color = "SELECT * FROM Color";
-
-    public IEnumerable<ColorDto> GetColor() => _conexion.Query<ColorDto>(_Color);
+    public IEnumerable<Color> GetColor() => _conexion.Query<Color>(_Color);
 
     private static readonly string _detalleColor = "SELECT * FROM Color WHERE idColor = @idColor";
-    public ColorDto? DetalleColor(int idColor)
+    public Color? DetalleColor(int idColor)
     {
-        return _conexion.QueryFirstOrDefault<ColorDto>(_detalleColor, new { idColor });
+        return _conexion.QueryFirstOrDefault<Color>(_detalleColor, new { idColor });
     }
 
     private static readonly string _altaColor 
     = @"INSERT INTO Color (idColor, nombre)
     VALUES (@idColor, @Nombre);";
 
-    public void AltaColor(ColorDto color)
+    public void AltaColor(Color color)
     {
         _conexion.Execute(_altaColor, new { 
             unIdColor=color.idColor,
-            unNombre=color.Nombre
+            unNombre=color.nombre
          });
     }
 

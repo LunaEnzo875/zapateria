@@ -13,25 +13,20 @@ public class ServiceColor : IColorService
         _IColor = IColor;
     }
 
-    public Result<ColorDto> AltaColor(Color color)
+    public Result<Color> AltaColor(Color color)
     {
-        var nuevoColor = new ColorDto
-        {
-            idColor = color.idColor,
-            Nombre = color.nombre,
-        };
-
-        _IColor.AltaColor(nuevoColor);
-        return Result<ColorDto>.Created(nuevoColor);
+        _IColor.AltaColor(color);
+        return Result<Color>.Created(color);
     }
 
-    public Result<IEnumerable<ColorDto>> GetColor() => Result<IEnumerable<ColorDto>>.Ok(_IColor.GetColor());
+    public Result<IEnumerable<Color>> GetColor() => Result<IEnumerable<Color>>.Ok(_IColor.GetColor());
 
-    public Result<ColorDto> DetalleColor(int idColor)
+    public Result<Color> DetalleColor(int idColor)
     {
         var color = _IColor.DetalleColor(idColor);
         return color is null
-            ? Result<ColorDto>.NotFound($"No se encontró el color con id {idColor}")
-            : Result<ColorDto>.Ok(color);
+            ? Result<Color>.NotFound($"No se encontró el color con id {idColor}")
+            : Result<Color>.Ok(color);
     }
+
 }
