@@ -1,10 +1,10 @@
 using FluentValidation;
-using Core.Dto;
+using Core.Entidades;
 using Core.IRepositorio;
 using System.Data;
 
 namespace Service.Validacion;
-public class ValidacionPais : AbstractValidator<PaisDto>
+public class ValidacionPais : AbstractValidator<Pais>
 {
     private readonly IRepoPais _repoPais;
 

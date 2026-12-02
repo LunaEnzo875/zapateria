@@ -40,14 +40,10 @@ public class Result<T>
     public static Result<T> Conflict(string message)
         => new(false, TiposResult.Conflict, default, message);
 
-    public static Result<T> BadRequest(IDictionary<string, string[]> errors = default, string? message = default)
-        => new(false, TiposResult.BadRequest, default, message, errors);
+    public static Result<T> BadRequest(string message)
+    => new(false, TiposResult.BadRequest, default, message);
     
     public static Result<T> File(byte[]? bytes)
         => new(true, TiposResult.File, default, default, default, bytes);
 
-    public static Result<IEnumerable<ModeloDto>> BadRequest(string v)
-    {
-        throw new NotImplementedException();
-    }
 }

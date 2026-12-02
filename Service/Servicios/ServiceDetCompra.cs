@@ -33,7 +33,7 @@ public class ServiceDetCom : IDetallleCompraService
         if (!validacion.IsValid)
         {
             var errores = string.Join("; ", validacion.Errors.Select(e => e.ErrorMessage));
-            return (Result<DetalleCompraDto>)(object)Result<DetalleCompraDto>.BadRequest(errores);
+            return Result<DetalleCompraDto>.BadRequest(errores);
         }
 
         repoDetalleCompra.altaDetalleCompra(dto);

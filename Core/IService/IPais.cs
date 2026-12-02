@@ -4,8 +4,7 @@ using Core.Entidades;
 namespace Core.IService;
 public interface IPais
 {
-    Result<IEnumerable<PaisDto>> GetPais();
-    Result<PaisDto> DetallePais();
-    Result<PaisDto> AltaPais();    
-    
+    Result<IEnumerable<Pais>> GetPais();
+    Result<Pais> DetallePais(int idPais);
+    Result<Pais> AltaPais(Pais pais);    
 }

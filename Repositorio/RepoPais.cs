@@ -19,7 +19,7 @@ public class RepoPais :Repo, IRepoPais
 
         private static readonly string _Pais
         = "SELECT * FROM Pais";
-        IEnumerable<PaisDto> IRepoPais.GetPaises() => _conexion.Query<PaisDto>(_Pais);
+        IEnumerable<Pais> IRepoPais.GetPaises() => _conexion.Query<Pais>(_Pais);
 
 
         private static readonly string _queryDetallePais
@@ -27,6 +27,18 @@ public class RepoPais :Repo, IRepoPais
         public Pais? DetallePais(int idPais)
         {
             return _conexion.QueryFirstOrDefault<Pais>(_queryDetallePais, new { idPais });
+        }
+
+        private static readonly string _queryAltaPais
+            = @"INSERT INTO Pais (idPais,nombre) VALUES (@idPais,@nombre)";
+        public Pais? AltaPais(Pais pais)
+        {
+            _conexion.Execute(_queryAltaPais, new
+            {
+                pais.idPais,
+                pais.Nombre
+            });
+            return DetallePais(pais.idPais);
         }
     }
 }

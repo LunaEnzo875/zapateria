@@ -20,7 +20,6 @@ public static class ResultExtensions
             TiposResult.Unprocessable_Entity => Results.UnprocessableEntity(new {message = result.Message}),
             _ => Results.BadRequest(new { message = "Resultado no compatible" })
             
-            
         };
     }
 }

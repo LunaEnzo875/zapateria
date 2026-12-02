@@ -19,5 +19,10 @@ namespace Service.Validacion;
 
            RuleFor(p => p.stock)
            .NotEmpty().WithMessage("El stock no puede estar vacio");
+
+           RuleFor(p => p.idModelo)
+            .NotEmpty().WithMessage("El idModelo no puede estar vacio")
+            .GreaterThan(0).WithMessage("El idModelo debe ser mayor que 0")
+            .WithMessage("El idModelo ya existe en la base de datos");
         }
     }

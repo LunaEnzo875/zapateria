@@ -5,6 +5,7 @@ namespace Core.IRepositorio;
 
     public interface IRepoZapatilla
     {
-        IEnumerable<ZapatillaDto> GetZapatillas();
+        IEnumerable<Zapatilla> GetZapatillas();
         Zapatilla? DetalleZapatilla(int idZapatilla);
+        Zapatilla? AltaZapatilla(Zapatilla zapatilla);
     }

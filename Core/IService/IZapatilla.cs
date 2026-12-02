@@ -4,7 +4,7 @@ namespace calzadosIService;
 
 public interface IZapatillaService
 {
-    Result<IEnumerable<Zapatilla>> GetZapatilla();
-    Result<Zapatilla> DetalleZapatilla(int idZapatilla);
+    Result<IEnumerable<ZapatillaDto>> GetZapatilla();
+    Result<ZapatillaDto> DetalleZapatilla(int idZapatilla);
     Result<ZapatillaDto> AltaZapatilla (Zapatilla zapatilla );
 }

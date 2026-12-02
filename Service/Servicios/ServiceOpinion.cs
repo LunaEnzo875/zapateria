@@ -8,8 +8,6 @@ namespace ServiceZapatos;
 public class ServiceOpinion : IOpinionService
 {
     private readonly IRepoOpinion _repoOpinion;
-
-
     public ServiceOpinion(IRepoOpinion repoOpinion)
     {
         _repoOpinion = repoOpinion;

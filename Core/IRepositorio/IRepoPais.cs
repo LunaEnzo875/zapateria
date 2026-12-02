@@ -5,7 +5,8 @@ namespace Core.IRepositorio
 {
     public interface IRepoPais
     {
-        IEnumerable<PaisDto> GetPaises();
+        IEnumerable<Pais> GetPaises();
         Pais? DetallePais(int idPais);
+        Pais? AltaPais(Pais pais);
     }
 }

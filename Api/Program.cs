@@ -9,6 +9,9 @@ using ServiceZapatos;
 using Repositorio;
 using calzadosIService;
 using ZapatosRepo;
+using FluentValidation;
+using Core.Dto;
+using Service.Validacion;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,8 +36,11 @@ builder.Services.AddScoped<IRepoModelo, RepoModelo>();
 builder.Services.AddScoped<IModeloService, ServiModelo>();
 builder.Services.AddScoped<IRepoOpinion, RepoOpinion>();
 builder.Services.AddScoped<IOpinionService, ServiceOpinion>();
-
-
+builder.Services.AddScoped<IRepoPais, RepoPais>();
+builder.Services.AddScoped<IPais, ServicePais>();
+builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();   
+builder.Services.AddScoped<IRepoZapatilla, RepoZapatilla>();
+builder.Services.AddScoped<IZapatillaService, ServiceZapatilla>();
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -54,5 +60,7 @@ app.MapEndpointsDevolucion();
 app.MapEndpointsFabricante();
 app.MapEndpointsModelo();
 app.MapEndpointsOpinion();
+app.MapEndpointsZapatilla();
+app.MapEndpointsPais();
 
 app.Run();

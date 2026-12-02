@@ -38,16 +38,17 @@ INSERT INTO Fabricante (idFabricante,NombreFab) VALUES
 (4, 'Reebok');
 
 INSERT INTO Modelo (idModelo,idFabricante,nombre,idPais) VALUES
-(200, 1, 'Air Zoom', 3),
-(201, 2, 'Ultraboost', 2),
-(202, 3, 'RS-X', 1),
-(203, 4, 'Classic Leather', 4);
+(1, 1, 'Air Zoom', 3),
+(2, 2, 'Ultraboost', 2),
+(3, 3, 'RS-X', 1),
+(4, 4, 'Classic Leather', 4),
+(5,1,'Maycol alconz',1);
 
 INSERT INTO ModeloColor (idModelo,idColor) VALUES
-(200, 1),
-(201, 2),
-(202, 3),
-(203, 4);
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4);
 
 INSERT INTO Opinion (dni,idModelo,fechaHora,descripcion,puntaje) VALUES
 (48526379, 200, '2026-07-13 16:00', 'muy comodas y livianas', 5),
@@ -67,7 +68,7 @@ INSERT INTO RazonDevolucion (idRazon,Descripcion) VALUES
 (3,'No es el modelo que pedi'),
 (4,'otro');
 
-INSERT INTO Zapatilla (idZapatilla,idModelo,talle,stock,nombre) VALUES
+INSERT INTO Zapatilla (idZapatilla,idModelo,talla,stock,nombre) VALUES
 (1,1,30,500,"Ezequiel Lautaro Lizasoain"),
 (2,2,30,450,"Enzo Nicolas Luna"),
 (3,3,30,450,"Luka Pasandi Dabek"),
@@ -76,19 +77,19 @@ INSERT INTO Zapatilla (idZapatilla,idModelo,talle,stock,nombre) VALUES
 (6,3,30,600,"celedoño"),
 (7,2,30,777,"Maycol Kevin Alconz"),
 (8,2,30,666,"Enzo Adriel Casimiro"),
-(1,1,35,500,"Rodolfo Paetz"),
-(2,2,35,450,"Eric Alejandro Aguirre Ovando"),
-(3,3,35,450,"Alina Fiorella Martinez Roa"),
-(4,4,35,450,"Sofia Gonzalez Acosta"),
-(5,1,35,540,"Yanina Edith Piuca"),
-(6,3,35,600,"Celeste Luciana Zurita"),
-(7,2,35,777,"Tihago Pistan"),
-(8,2,35,666,"Fabricio Valentino Cuello"),
-(1,1,40,500,"Lujan Cristina Kirchner"),
-(2,2,40,450,"Karen Elizabeth Escudero Suarez"),
-(3,3,40,450,"Leonel Fernandez"),
-(4,4,40,450,"Angel Lopez"),
-(5,1,40,540,"Juliana Paula Lopez"),
-(6,3,40,600,"Camila Andrea Silva"),
-(7,2,40,777,"Diego Alejandro Silva"),
-(8,2,40,666,"Facundo Nicolas Gomez");
+(9,1,35,500,"Rodolfo Paetz"),
+(10,2,35,450,"Eric Alejandro Aguirre Ovando"),
+(11,3,35,450,"Alina Fiorella Martinez Roa"),
+(12,4,35,450,"Sofia Gonzalez Acosta"),
+(13,1,35,540,"Yanina Edith Piuca"),
+(15,3,35,600,"Celeste Luciana Zurita"),
+(16,2,35,777,"Tihago Pistan"),
+(17,2,35,666,"Fabricio Valentino Cuello"),
+(18,1,40,500,"Lujan Cristina Kirchner"),
+(19,2,40,450,"Karen Elizabeth Escudero Suarez"),
+(20,3,40,450,"Leonel Fernandez"),
+(21,4,40,450,"Angel Lopez"),
+(22,1,40,540,"Juliana Paula Lopez"),
+(23,3,40,600,"Camila Andrea Silva"),
+(24,2,40,777,"Diego Alejandro Silva"),
+(25,2,40,666,"Facundo Nicolas Gomez");
