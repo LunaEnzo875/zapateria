@@ -4,7 +4,7 @@ namespace Core.IRepositorio;
 
 public interface IRepoFabricante
 {
-    IEnumerable<FabricanteDto> GetFabricante();
-    FabricanteDto? DetalleFabricante(int idFabricante);
-    void AltaFabricante(FabricanteDto fabricante);
+    IEnumerable<Fabricante> GetFabricante();
+    Fabricante? DetalleFabricante(int idFabricante);
+    void AltaFabricante(Fabricante fabricante);
 }

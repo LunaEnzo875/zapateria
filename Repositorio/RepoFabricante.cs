@@ -18,19 +18,19 @@ public class RepoFabricante : Repo, IRepoFabricante
     private static readonly string _altaFabricante = @"INSERT INTO Fabricante (idFabricante, NombreFab)
     VALUES (@idFabricante, @NombreFab);";
 
-    public void AltaFabricante(FabricanteDto fabricante)
+    public void AltaFabricante(Fabricante fabricante)
     {
         _conexion.Execute(_altaFabricante, new { fabricante.idFabricante, fabricante.NombreFab });
     }
 
     private static readonly string _detalleFabricante = "SELECT * FROM Fabricante WHERE idFabricante = @idFabricante";
 
-    public FabricanteDto? DetalleFabricante(int idFabricante)
+    public Fabricante? DetalleFabricante(int idFabricante)
     {
-        return _conexion.QueryFirstOrDefault<FabricanteDto>(_detalleFabricante, new { idFabricante });
+        return _conexion.QueryFirstOrDefault<Fabricante>(_detalleFabricante, new { idFabricante });
     }
 
     private static readonly string _fabricante = "SELECT * FROM Fabricante";
 
-    public IEnumerable<FabricanteDto> GetFabricante() => _conexion.Query<FabricanteDto>(_fabricante);
+    public IEnumerable<Fabricante> GetFabricante() => _conexion.Query<Fabricante>(_fabricante);
 }

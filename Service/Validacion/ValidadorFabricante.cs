@@ -1,9 +1,9 @@
 using FluentValidation;
-using Core.Dto;
+using Core.Entidades;
 using Core.IRepositorio;
 
 namespace Service.Validacion;
-public class ValidadorFabricante : AbstractValidator<FabricanteDto>
+public class ValidadorFabricante : AbstractValidator<Fabricante>
 {
     private readonly IRepoFabricante _repositorioFabricante;
     public ValidadorFabricante(IRepoFabricante repositorioFabricante)

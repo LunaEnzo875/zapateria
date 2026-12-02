@@ -14,25 +14,25 @@ public class ServiceFabricante : IFabricanteService
         _repoFabricante = repoFabricante;
     }
 
-    public Result<IEnumerable<FabricanteDto>> GetFabricante() => Result<IEnumerable<FabricanteDto>>.Ok(_repoFabricante.GetFabricante());
+    public Result<IEnumerable<Fabricante>> GetFabricante() => Result<IEnumerable<Fabricante>>.Ok(_repoFabricante.GetFabricante());
 
-    public Result<FabricanteDto> DetalleFabricante(int idFabricante)
+    public Result<Fabricante> DetalleFabricante(int idFabricante)
     {
         var fabricante = _repoFabricante.DetalleFabricante(idFabricante);
         return fabricante is null
-            ? Result<FabricanteDto>.NotFound($"No se encontró el fabricante con id {idFabricante}")
-            : Result<FabricanteDto>.Ok(fabricante);
+            ? Result<Fabricante>.NotFound($"No se encontró el fabricante con id {idFabricante}")
+            : Result<Fabricante>.Ok(fabricante);
     }
 
-    public Result<FabricanteDto> AltaFabricante(Fabricante fabricante)
+    public Result<Fabricante> AltaFabricante(Fabricante fabricante)
     {
-        var nuevoFabricante = new FabricanteDto
+        var nuevoFabricante = new Fabricante    
         {
             idFabricante = fabricante.idFabricante,
             NombreFab = fabricante.NombreFab,
         };
 
         _repoFabricante.AltaFabricante(nuevoFabricante);
-        return Result<FabricanteDto>.Created(nuevoFabricante);
+        return Result<Fabricante>.Created(nuevoFabricante);
     }
 }

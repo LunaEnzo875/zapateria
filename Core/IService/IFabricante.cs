@@ -5,7 +5,7 @@ namespace calzadosIService;
 
 public interface IFabricanteService
 {
-    Result<IEnumerable<FabricanteDto>> GetFabricante();
-    Result<FabricanteDto> DetalleFabricante(int idFabricante);
-    Result<FabricanteDto> AltaFabricante(Fabricante fabricante);
+    Result<IEnumerable<Fabricante>> GetFabricante();
+    Result<Fabricante> DetalleFabricante(int idFabricante);
+    Result<Fabricante> AltaFabricante(Fabricante fabricante);
 }
