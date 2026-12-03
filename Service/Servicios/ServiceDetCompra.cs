@@ -25,7 +25,6 @@ public class ServiceDetCom : IDetallleCompraService
             idModelo = detalleCompra.idModelo,
             talle = detalleCompra.talle,
             idZapatilla = detalleCompra.idZapatilla,
-            precioUnitario = detalleCompra.precioUnitario,
             cantidad = detalleCompra.cantidad,
         };
 

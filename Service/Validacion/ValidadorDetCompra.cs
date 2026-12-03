@@ -25,10 +25,6 @@ public class ValidadorDetCompra : AbstractValidator<DetalleCompraDto>
         RuleFor(x => x.idZapatilla)
             .NotEmpty().WithMessage("El id de la zapatilla es obligatorio")
             .GreaterThan(0).WithMessage("El id de la zapatilla debe ser mayor que 0");
-
-        RuleFor(x => x.precioUnitario)
-            .NotEmpty().WithMessage("El precio unitario es obligatorio")
-            .GreaterThan(0).WithMessage("El precio unitario debe ser mayor que 0");
             
         RuleFor(x => x.cantidad)
             .NotEmpty().WithMessage("La cantidad es obligatoria")

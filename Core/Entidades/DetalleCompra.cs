@@ -9,13 +9,14 @@ public class DetalleCompra
     public int precioUnitario {get; set;}
     public int cantidad {get; set;}
 
+
     public DetalleCompra (int numeroCompra, int idModelo, int talle, int idZapatilla, int precioUnitario, int cantidad)
     {
         this.numeroCompra = numeroCompra;
         this.idModelo = idModelo;
-        talle = talle;
+        this.talle = talle;
         this.idZapatilla = idZapatilla;
-        precioUnitario = precioUnitario;
-        cantidad= cantidad;
+        this.precioUnitario = precioUnitario;
+        this.cantidad = cantidad;
     }
 }

@@ -26,26 +26,26 @@ public class ServiceDevolucion : IDevolucionService
 
     public Result<IEnumerable<DevolucionDto>> GetDevolucion() => Result<IEnumerable<DevolucionDto>>.Ok(_repoDevol.GetDevolucion());
 
-    public Result<Devolucion> DetalleDevolucion(int idDevolucion)
+    public Result<DevolucionDto> DetalleDevolucion(int idDevolucion)
     {
         var devolucion = _repoDevol.DetalleDevolucion(idDevolucion);
         return devolucion is null
-            ? Result<Devolucion>.NotFound($"No se encontró la devolución con id {idDevolucion}")
-            : Result<Devolucion>.Ok(devolucion);
+            ? Result<DevolucionDto>.NotFound($"No se encontró la devolución con id {idDevolucion}")
+            : Result<DevolucionDto>.Ok(ToDto(devolucion));
     }
 
-    public Result<Devolucion> AltaDevolucion(Devolucion razonDevolucion)
+    public Result<DevolucionDto> AltaDevolucion(Devolucion razonDevolucion)
     {
         var dto = ToDto(razonDevolucion);
         var validacion = _validadorDevolucion.Validate(dto);
         if (!validacion.IsValid)
         {
             var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
-            return Result<Devolucion>.BadRequest($"Error de validación: {errores}");
+            return Result<DevolucionDto>.BadRequest($"Error de validación: {errores}");
         }
 
         _repoDevol.AltaDevolucion(razonDevolucion);
-        return Result<Devolucion>.Created(razonDevolucion);
+        return Result<DevolucionDto>.Created(ToDto(razonDevolucion));
     }
 }
 

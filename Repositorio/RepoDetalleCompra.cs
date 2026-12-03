@@ -19,8 +19,8 @@ public class RepoDetalleCompra : Repo, IRepoDetalleCompra
 
     public void altaDetalleCompra(DetalleCompraDto detalleCompra)
     {
-        const string query = @"INSERT INTO DetalleCompra (numeroCompra, idModelo, talle, idZapatilla, precioUnitario, cantidad)
-                               VALUES (@numeroCompra, @idModelo, @talle, @idZapatilla, @precioUnitario, @cantidad);";
+        const string query = @"INSERT INTO DetalleCompra (numeroCompra, idModelo, talle, idZapatilla , cantidad)
+        VALUES (@numeroCompra, @idModelo, @talle, @idZapatilla, @cantidad);";
 
         _conexion.Execute(query, new
         {
@@ -28,7 +28,6 @@ public class RepoDetalleCompra : Repo, IRepoDetalleCompra
             detalleCompra.idModelo,
             detalleCompra.talle,
             detalleCompra.idZapatilla,
-            detalleCompra.precioUnitario,
             detalleCompra.cantidad,
         });
     }
