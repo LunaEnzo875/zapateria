@@ -8,5 +8,5 @@ public interface IRepoCliente
     Cliente? DetalleCliente(int idCliente);
     int AltaCliente(Cliente cliente);
     void UpdateCliente(Cliente cliente, int id);
-    
+    bool ExisteDni(int dni);
 }

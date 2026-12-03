@@ -23,7 +23,8 @@ public class ServiceCliente : IClienteService
         Dni = C.dni,
         Nombre = C.nombre,
         apellido = C.apellido,
-        Correo = C.correo
+        Correo = C.correo,
+        nacimiento = C.nacimiento
     };
 
     Result<IEnumerable<ClienteDto>> IClienteService.GetClientes() => Result<IEnumerable<ClienteDto>>.Ok(_ICliente.GetClientes().Select(ToDto));
@@ -77,4 +78,5 @@ public class ServiceCliente : IClienteService
             Correo = cliente.correo
         });
     }
+    
 }

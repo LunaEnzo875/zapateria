@@ -50,4 +50,9 @@ public class Repocliente : Repo, IRepoCliente
         _conexion.Execute(_updateCliente, new { cliente.dni, cliente.nombre, cliente.apellido, cliente.nacimiento, cliente.correo, idCliente = id });
     }
 
+    private static readonly string _existeDni =
+    "SELECT EXISTS(SELECT 1 FROM Cliente WHERE dni = @dni);";
+
+    public bool ExisteDni(int dni)
+    => _conexion.ExecuteScalar<bool>(_existeDni, new { dni });
 }

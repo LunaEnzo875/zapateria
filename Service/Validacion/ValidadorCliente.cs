@@ -23,7 +23,7 @@ public class ValidadorCliente : AbstractValidator<ClienteDto>
         RuleFor(x => x.Dni)
             .Cascade(CascadeMode.Stop)
             .GreaterThan(0).WithMessage("El Dni debe ser mayor que 0")
-            .WithMessage("El Dni ya existe en la base de datos");
+            .Must(dni => !_repositorioCliente.ExisteDni(dni)).WithMessage("El Dni ya existe en la base de datos");
 
         RuleFor(x => x.Correo)
             .NotEmpty().WithMessage("El correo es obligatorio")
