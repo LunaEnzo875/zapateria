@@ -50,11 +50,11 @@ INSERT INTO ModeloColor (idModelo,idColor) VALUES
 (3, 3),
 (4, 4);
 
-INSERT INTO Opinion (dni, idModelo, fechaHora, descripcion, puntaje) VALUES
-(48526379, 200, '2026-07-13 16:00', 'muy comodas y livianas', 5),
-(47702699, 201, '2026-07-12 18:00' 'buen diseño pero caras', 4),
-(47396736, 202, '2026-07-11 09:30', 'excelente calidad', 5),
-(47482374, 203, '2026-07-10 14:00', '', 2);
+INSERT INTO Opinion (idOpinion,dni, idModelo, fechaHora, descripcion, puntaje) VALUES
+(1, 48526379, 1, '2026-07-13 16:00', 'muy comodas y livianas', 5),
+(2, 47702699, 2, '2026-07-12 18:00', 'buen diseño pero caras', 4),
+(3, 47396736, 3, '2026-07-11 09:30', 'excelente calidad', 5),
+(4, 47482374, 4, '2026-07-10 14:00', 'papu', 2);
 
 INSERT INTO Pais (idPais,nombre) VALUES
 (1,'Argentina'),

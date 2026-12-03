@@ -92,6 +92,7 @@ FOREIGN KEY (idColor) REFERENCES Color(idColor)
 CREATE TABLE Opinion(
     idOpinion int NOT NULL,
     idModelo int NOT NULL,
+    dni int NOT NULL,
     fechaHora DATETIME NOT NULL,
     descripcion VARCHAR(45) NOT NULL,
     puntaje DECIMAL(2,1) NOT NULL,
