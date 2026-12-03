@@ -23,7 +23,14 @@ builder.Services.AddScoped<IAdo, Ado>();
 
 builder.Services.AddScoped<IValidator<ClienteDto>, ValidadorCliente>();
 builder.Services.AddScoped<ValidadorCliente>();
-builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();   
+builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();
+builder.Services.AddScoped<ValidadorDetCompra>();
+builder.Services.AddScoped<IValidator<DevolucionDto>, ValidadorDevolucion>();
+builder.Services.AddScoped<ValidadorDevolucion>();
+builder.Services.AddScoped<IValidator<Fabricante>, ValidadorFabricante>();
+builder.Services.AddScoped<ValidadorFabricante>();   
+builder.Services.AddScoped<IValidator<ModeloDto>, ValidadorModelo>();
+builder.Services.AddScoped<ValidadorModelo>();
 
 
 builder.Services.AddScoped<IRepoCliente, Repocliente>();

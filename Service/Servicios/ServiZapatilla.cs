@@ -3,16 +3,19 @@ using Core.Dto;
 using Core.IService;
 using Core.Entidades;
 using calzadosIService;
+using Service.Validacion;
 
 namespace ServiceZapatos;
 
 public class ServiceZapatilla : IZapatillaService
 {
     public readonly IRepoZapatilla _repositorioZapatilla;
+    public readonly ValidadorZapatilla _validadorZapatilla;
 
-    public ServiceZapatilla(IRepoZapatilla repoZapatilla)
+    public ServiceZapatilla(IRepoZapatilla repoZapatilla, ValidadorZapatilla validadorZapatilla)
     {
         _repositorioZapatilla = repoZapatilla;
+        _validadorZapatilla = validadorZapatilla;
     }
 
     private static ZapatillaDto ToDto(Zapatilla z) => new ZapatillaDto
@@ -34,6 +37,13 @@ public class ServiceZapatilla : IZapatillaService
 
     public Result<ZapatillaDto> AltaZapatilla(Zapatilla zapatilla)
     {
+        var dto = ToDto(zapatilla);
+        var validacion = _validadorZapatilla.Validate(dto);
+        if (!validacion.IsValid)
+        {
+            var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
+            return Result<ZapatillaDto>.BadRequest($"Error de validación: {errores}");
+        }
         _repositorioZapatilla.AltaZapatilla(zapatilla);
         return Result<ZapatillaDto>.Created(ToDto(zapatilla));
     }

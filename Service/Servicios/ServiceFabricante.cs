@@ -2,16 +2,18 @@ using Core.Dto;
 using Core.Entidades;
 using Core.IRepositorio;
 using calzadosIService;
+using Service.Validacion;
 
 namespace ServiceZapatos;
 
 public class ServiceFabricante : IFabricanteService
 {
     readonly IRepoFabricante _repoFabricante;
-
-    public ServiceFabricante(IRepoFabricante repoFabricante)
+    readonly ValidadorFabricante _validadorFabricante;
+    public ServiceFabricante(IRepoFabricante repoFabricante, ValidadorFabricante validadorFabricante)
     {
         _repoFabricante = repoFabricante;
+        _validadorFabricante = validadorFabricante;
     }
 
     public Result<IEnumerable<Fabricante>> GetFabricante() => Result<IEnumerable<Fabricante>>.Ok(_repoFabricante.GetFabricante());
@@ -26,13 +28,14 @@ public class ServiceFabricante : IFabricanteService
 
     public Result<Fabricante> AltaFabricante(Fabricante fabricante)
     {
-        var nuevoFabricante = new Fabricante    
+        var validacion = _validadorFabricante.Validate(fabricante);
+        if (!validacion.IsValid)
         {
-            idFabricante = fabricante.idFabricante,
-            NombreFab = fabricante.NombreFab,
-        };
+            var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
+            return Result<Fabricante>.BadRequest($"Error de validación: {errores}");
+        }
 
-        _repoFabricante.AltaFabricante(nuevoFabricante);
-        return Result<Fabricante>.Created(nuevoFabricante);
+        _repoFabricante.AltaFabricante(fabricante);
+        return Result<Fabricante>.Created(fabricante);
     }
 }

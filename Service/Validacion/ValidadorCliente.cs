@@ -23,6 +23,12 @@ public class ValidadorCliente : AbstractValidator<ClienteDto>
             .Cascade(CascadeMode.Stop)
             .GreaterThan(0).WithMessage("El Dni debe ser mayor que 0")
             .WithMessage("El Dni ya existe en la base de datos");
+        RuleFor(x => x.Correo)
+            .NotEmpty().WithMessage("El correo es obligatorio")
+            .EmailAddress().WithMessage("El correo no es válido");
+        RuleFor(x => x.nacimiento)
+            .NotEmpty().WithMessage("La fecha de nacimiento es obligatoria")
+            .LessThan(DateTime.Now).WithMessage("La fecha de nacimiento debe ser menor a la fecha actual");
     }
 }
 

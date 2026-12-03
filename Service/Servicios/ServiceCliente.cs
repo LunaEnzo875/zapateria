@@ -33,7 +33,6 @@ public class ServiceCliente : IClienteService
         var cliente = _ICliente.DetalleCliente(idCliente);
         if (cliente is null)
         return Result<ClienteDto>.NotFound($"No se encontró el cliente con id {idCliente}");
-
         return Result<ClienteDto>.Ok(ToDto(cliente));
     }
 
