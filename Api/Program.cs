@@ -31,6 +31,10 @@ builder.Services.AddScoped<IValidator<Fabricante>, ValidadorFabricante>();
 builder.Services.AddScoped<ValidadorFabricante>();   
 builder.Services.AddScoped<IValidator<ModeloDto>, ValidadorModelo>();
 builder.Services.AddScoped<ValidadorModelo>();
+builder.Services.AddScoped<IValidator<OpinionDto>, ValidadorOpinion>();
+builder.Services.AddScoped<ValidadorOpinion>();
+builder.Services.AddScoped<IValidator<ZapatillaDto>, ValidadorZapatilla>();
+builder.Services.AddScoped<ValidadorZapatilla>();
 
 
 builder.Services.AddScoped<IRepoCliente, Repocliente>();

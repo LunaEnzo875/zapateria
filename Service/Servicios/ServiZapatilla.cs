@@ -4,6 +4,7 @@ using Core.IService;
 using Core.Entidades;
 using calzadosIService;
 using Service.Validacion;
+using FluentValidation; 
 
 namespace ServiceZapatos;
 

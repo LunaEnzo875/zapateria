@@ -2,6 +2,7 @@ using calzadosIService;
 using Core.Dto;
 using Core.Entidades;
 using Core.IRepositorio;
+using FluentValidation; 
 
 namespace ServiceZapatos;
 
