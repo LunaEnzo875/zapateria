@@ -33,18 +33,10 @@ public class RepoDetalleCompra : Repo, IRepoDetalleCompra
         });
     }
 
-    public DetalleCompra? DetalleCompra(int idDetalleCompra)
-    {
-        throw new NotImplementedException();
-    }
-
-    public DetalleCompra detalleDetCompra(int numeroCompra)
-    {
-        throw new NotImplementedException();
-    }
-
+    private static readonly string _detalleDetCompra = "SELECT * FROM DetalleCompra WHERE idDetalleCompra = @idDetalleCompra";
     public DetalleCompra? DetalleDetCompra(int idDetalleCompra)
     {
-        throw new NotImplementedException();
+        return _conexion.QuerySingleOrDefault<DetalleCompra?>(_detalleDetCompra, new { idDetalleCompra });
     }
+
 }

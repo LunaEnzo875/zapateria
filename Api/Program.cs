@@ -21,6 +21,10 @@ builder.Services.AddScoped<IDataBaseConnectionService, DatabaseConnectionService
 builder.Services.AddScoped<IGetRolActualService, CurrentRolService>();
 builder.Services.AddScoped<IAdo, Ado>();
 
+builder.Services.AddScoped<IValidator<ClienteDto>, ValidadorCliente>();
+builder.Services.AddScoped<ValidadorCliente>();
+builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();   
+
 
 builder.Services.AddScoped<IRepoCliente, Repocliente>();
 builder.Services.AddScoped<IClienteService, ServiceCliente>();
@@ -38,9 +42,9 @@ builder.Services.AddScoped<IRepoOpinion, RepoOpinion>();
 builder.Services.AddScoped<IOpinionService, ServiceOpinion>();
 builder.Services.AddScoped<IRepoPais, RepoPais>();
 builder.Services.AddScoped<IPais, ServicePais>();
-builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();   
 builder.Services.AddScoped<IRepoZapatilla, RepoZapatilla>();
 builder.Services.AddScoped<IZapatillaService, ServiceZapatilla>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

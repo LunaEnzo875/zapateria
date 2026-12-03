@@ -50,8 +50,4 @@ public class Repocliente : Repo, IRepoCliente
         _conexion.Execute(_updateCliente, new { cliente.dni, cliente.nombre, cliente.apellido, cliente.nacimiento, cliente.correo, idCliente = id });
     }
 
-    public Cliente? DetalleClienteXIdUsuario(int idUsuario)
-    {
-        throw new NotImplementedException();
-    }
 }
