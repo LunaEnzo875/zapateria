@@ -4,7 +4,7 @@ namespace Core.IRepositorio;
 
 public interface IRepoCliente
 {
-    IEnumerable<ClienteDto> GetClientes();
+    IEnumerable<Cliente> GetClientes();
     Cliente? DetalleCliente(int idCliente);
     int AltaCliente(Cliente cliente);
     void UpdateCliente(Cliente cliente, int id);

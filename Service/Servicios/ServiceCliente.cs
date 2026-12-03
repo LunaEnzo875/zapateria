@@ -14,7 +14,15 @@ public class ServiceCliente : IClienteService
         _ICliente = ICliente;
     }
 
-    Result<IEnumerable<ClienteDto>> IClienteService.GetClientes() => Result<IEnumerable<ClienteDto>>.Ok(_ICliente.GetClientes());
+    private static ClienteDto ToDto(Cliente C) => new ClienteDto
+    {
+        idCliente = C.idCliente,
+        Dni = C.dni,
+        Nombre = C.nombre,
+        apellido = C.apellido
+    };
+
+    Result<IEnumerable<ClienteDto>> IClienteService.GetClientes() => Result<IEnumerable<ClienteDto>>.Ok(_ICliente.GetClientes().Select(ToDto));
     
     public Result<ClienteDto> DetalleCliente(int idCliente)
     {
@@ -22,13 +30,7 @@ public class ServiceCliente : IClienteService
         if (cliente is null)
         return Result<ClienteDto>.NotFound($"No se encontró el cliente con id {idCliente}");
 
-        return Result<ClienteDto>.Ok(new ClienteDto
-    {
-        idCliente = cliente.idCliente,
-        Dni = cliente.dni,
-        Nombre = cliente.nombre,
-        apellido = cliente.apellido
-    });
+        return Result<ClienteDto>.Ok(ToDto(cliente));
     }
 
     public Result<ClienteDto> AltaCliente(Cliente cliente)

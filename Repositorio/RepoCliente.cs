@@ -17,7 +17,7 @@ public class Repocliente : Repo, IRepoCliente
 
     private static readonly string _Clientes
         = "SELECT * FROM Cliente";
-    public IEnumerable<ClienteDto> GetClientes() => _conexion.Query<ClienteDto>(_Clientes);
+    public IEnumerable<Cliente> GetClientes() => _conexion.Query<Cliente>(_Clientes);
 
     private static readonly string _queryDetalleCliente 
         = @"SELECT * FROM Cliente WHERE idCliente = @idCliente";
