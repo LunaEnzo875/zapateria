@@ -46,6 +46,7 @@ CREATE TABLE Zapatilla(
     talla int,
     stock int,
     nombre varchar(45),
+    preciounitario int,
     FOREIGN KEY (idModelo) REFERENCES Modelo (idModelo)
 );
 

@@ -7,15 +7,18 @@ public class Zapatilla
     public int talla {get; set;}
     public string nombre {get; set;}
     public int stock  {get; set;}
+    public int preciounitario {get; set;}
     
      public Zapatilla() { }
 
-    public Zapatilla (int idZapatilla,int idModelo,int Talla,string Nombre,int Stock)
+    public Zapatilla (int idZapatilla,int idModelo,int Talla,string Nombre,int Stock,int PrecioUnitario)
     {
         this.idZapatilla = idZapatilla;
         this.idModelo = idModelo;
         this.talla = Talla;
         this.nombre = Nombre;
+        this.preciounitario = PrecioUnitario;
         this.stock = Stock;
+
     }
 }

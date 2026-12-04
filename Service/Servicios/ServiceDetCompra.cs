@@ -16,17 +16,25 @@ public class ServiceDetCom : IDetallleCompraService
         this.repoDetalleCompra = repoDetalleCompra;
         _validador = validador;
     }
+     private static DetalleCompraDto ToDto(DetalleCompra d) => new DetalleCompraDto
+    {
+        numeroCompra = d.numeroCompra,
+        idModelo = d.idModelo,
+        talle = d.talle,
+        idZapatilla = d.idZapatilla,
+        precioUnitario = d.precioUnitario,
+        cantidad = d.cantidad
+    };
 
     public Result<IEnumerable<DetalleCompraDto>> GetDetallleCompra()
     => Result<IEnumerable<DetalleCompraDto>>.Ok(repoDetalleCompra.GetDetalleCompra());
 
     public Result<DetalleCompraDto> DetCompra(int numeroCompra)
     {
-        var detalleCompra = repoDetalleCompra.DetalleDetCompra(numeroCompra);
-        if (detalleCompra is null)
-        return Result<DetalleCompraDto>.NotFound($"No se encontró el detalle de compra");
-        return Result<DetalleCompraDto>.Ok();  
+    var detalle = repoDetalleCompra.DetalleDetCompra(numeroCompra);
+    return detalle is null
+        ? Result<DetalleCompraDto>.NotFound($"No se encontró la compra {numeroCompra}")
+        : Result<DetalleCompraDto>.Ok(ToDto(detalle));
     }
-
     
 }
