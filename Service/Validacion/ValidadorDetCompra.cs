@@ -5,10 +5,8 @@ using Core.IRepositorio;
 namespace Service.Validacion;
 public class ValidadorDetCompra : AbstractValidator<DetalleCompraDto>
 {
-    private readonly IRepoDetalleCompra _repositorioDetCompra;
-    public ValidadorDetCompra(IRepoDetalleCompra repositorioDetCompra)
+    public ValidadorDetCompra( )
     {
-        _repositorioDetCompra = repositorioDetCompra;
 
         RuleFor(x => x.numeroCompra)
             .NotEmpty().WithMessage("El numero de compra es obligatorio")

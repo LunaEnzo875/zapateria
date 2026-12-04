@@ -12,6 +12,7 @@ using ZapatosRepo;
 using FluentValidation;
 using Core.Dto;
 using Service.Validacion;
+using Service.Servicios;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,7 @@ builder.Services.AddScoped<IAdo, Ado>();
 
 builder.Services.AddScoped<IValidator<ClienteDto>, ValidadorCliente>();
 builder.Services.AddScoped<ValidadorCliente>();
+builder.Services.AddScoped<ValidadorCompra>();
 builder.Services.AddScoped<IValidator<DetalleCompraDto>, ValidadorDetCompra>();
 builder.Services.AddScoped<ValidadorDetCompra>();
 builder.Services.AddScoped<IValidator<DevolucionDto>, ValidadorDevolucion>();
@@ -43,6 +45,8 @@ builder.Services.AddScoped<IRepoColor, RepoColor>();
 builder.Services.AddScoped<IColorService, ServiceColor>();
 builder.Services.AddScoped<IRepoDetalleCompra, RepoDetalleCompra>();
 builder.Services.AddScoped<IDetallleCompraService, ServiceDetCom>();
+builder.Services.AddScoped<IRepoCompra, RepoCompra>();
+builder.Services.AddScoped<ICompra, ServiceCompra>();
 builder.Services.AddScoped<IRepoDevolucion, RepoDevolucion>();
 builder.Services.AddScoped<IDevolucionService, ServiceDevolucion>();
 builder.Services.AddScoped<IRepoFabricante, RepoFabricante>();

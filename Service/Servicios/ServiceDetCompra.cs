@@ -17,28 +17,16 @@ public class ServiceDetCom : IDetallleCompraService
         _validador = validador;
     }
 
-    public Result<DetalleCompraDto> AltaDetallleCompra(DetalleCompra detalleCompra)
+    public Result<IEnumerable<DetalleCompraDto>> GetDetallleCompra()
+    => Result<IEnumerable<DetalleCompraDto>>.Ok(repoDetalleCompra.GetDetalleCompra());
+
+    public Result<DetalleCompraDto> DetCompra(int numeroCompra)
     {
-        var dto = new DetalleCompraDto
-        {
-            numeroCompra = detalleCompra.numeroCompra,
-            idModelo = detalleCompra.idModelo,
-            talle = detalleCompra.talle,
-            idZapatilla = detalleCompra.idZapatilla,
-            cantidad = detalleCompra.cantidad,
-        };
-
-        var validacion = _validador.Validate(dto);
-        if (!validacion.IsValid)
-        {
-            var errores = string.Join("; ", validacion.Errors.Select(e => e.ErrorMessage));
-            return Result<DetalleCompraDto>.BadRequest(errores);
-        }
-
-        repoDetalleCompra.altaDetalleCompra(dto);
-        return Result<DetalleCompraDto>.Created(dto);
+        var detalleCompra = repoDetalleCompra.DetalleDetCompra(numeroCompra);
+        if (detalleCompra is null)
+        return Result<DetalleCompraDto>.NotFound($"No se encontró el detalle de compra");
+        return Result<DetalleCompraDto>.Ok();  
     }
 
-    public Result<IEnumerable<DetalleCompraDto>> GetDetallleCompra()
-        => Result<IEnumerable<DetalleCompraDto>>.Ok(repoDetalleCompra.GetDetalleCompra());
+    
 }

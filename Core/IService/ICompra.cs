@@ -2,8 +2,7 @@ using Core.Dto;
 using Core.Entidades;
 namespace calzadosIService;
 
-public interface ICompraService
+public interface ICompra
 {
-    Result<IEnumerable<Compra>> GetClientes();
-    Result<DetalleCompraDto> AltaCliente(Cliente cliente);
+    Result<CompraDto> AltaCompra(Compra detalleCompra);
 }

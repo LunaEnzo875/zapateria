@@ -6,5 +6,4 @@ public interface IRepoDetalleCompra
 {
     IEnumerable<DetalleCompraDto> GetDetalleCompra();
     DetalleCompra? DetalleDetCompra(int idDetalleCompra);
-    void altaDetalleCompra (DetalleCompraDto DetalleCompra);
 }

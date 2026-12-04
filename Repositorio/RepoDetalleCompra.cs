@@ -17,20 +17,6 @@ public class RepoDetalleCompra : Repo, IRepoDetalleCompra
     private static readonly string _DetCompra = "SELECT * FROM DetalleCompra";
     public IEnumerable<DetalleCompraDto> GetDetalleCompra() => _conexion.Query<DetalleCompraDto>(_DetCompra);
 
-    public void altaDetalleCompra(DetalleCompraDto detalleCompra)
-    {
-        const string query = @"INSERT INTO DetalleCompra (numeroCompra, idModelo, talle, idZapatilla , cantidad)
-        VALUES (@numeroCompra, @idModelo, @talle, @idZapatilla, @cantidad);";
-
-        _conexion.Execute(query, new
-        {
-            detalleCompra.numeroCompra,
-            detalleCompra.idModelo,
-            detalleCompra.talle,
-            detalleCompra.idZapatilla,
-            detalleCompra.cantidad,
-        });
-    }
 
     private static readonly string _detalleDetCompra = "SELECT * FROM DetalleCompra WHERE idDetalleCompra = @idDetalleCompra";
     public DetalleCompra? DetalleDetCompra(int idDetalleCompra)

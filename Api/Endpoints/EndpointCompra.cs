@@ -15,11 +15,11 @@ public static class EndpointsCompra
                 : Results.NotFound(resultado);
         });
 
-        app.MapPost("/compras", (DetalleCompra detalleCompra, IDetallleCompraService service) =>
+        app.MapPost("/compras", (Compra compra, ICompra service) =>
         {
-            var resultado = service.AltaDetallleCompra(detalleCompra);
+            var resultado = service.AltaCompra(compra);
             return resultado.Success
-                ? Results.Created($"/compras/{resultado.Data!.numeroCompra}", resultado.Data)
+                ? Results.Created("/compras", resultado.Data)
                 : Results.BadRequest(resultado);
         });
     }

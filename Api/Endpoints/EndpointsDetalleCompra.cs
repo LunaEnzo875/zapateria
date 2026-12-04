@@ -17,19 +17,17 @@ public static class EndpointsDetalleCompra
 
         app.MapGet("/detalleCompra/{numeroCompra:int}", (int numeroCompra, IDetallleCompraService service) =>
         {
-            var resultado = service.GetDetallleCompra();
-            var detalle = resultado.Data?.FirstOrDefault(x => x.numeroCompra == numeroCompra);
-
-            return detalle is not null
-                ? Results.Ok(detalle)
-                : Results.NotFound();
+            var resultado = service.DetCompra(numeroCompra);
+            return resultado.Success
+                ? Results.Ok(resultado.Data)
+                : Results.NotFound(resultado.Message);
         });
 
-        app.MapPost("/detalleCompra", (DetalleCompra detalleCompra, IDetallleCompraService service) =>
+        app.MapPost("/detalleCompra", (Compra compra, ICompra service) =>
         {
-            var resultado = service.AltaDetallleCompra(detalleCompra);
+            var resultado = service.AltaCompra(compra);
             return resultado.Success
-                ? Results.Created($"/detalleCompra/{resultado.Data!.numeroCompra}", resultado.Data)
+                ? Results.Created("/detalleCompra", resultado.Data)
                 : Results.BadRequest(resultado);
         });
     }
