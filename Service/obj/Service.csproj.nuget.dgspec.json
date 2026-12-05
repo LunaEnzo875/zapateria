@@ -1,26 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "/home/et12alumno/Escritorio/zapateria/Service/Service.csproj": {}
+    "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Service\\Service.csproj": {}
   },
   "projects": {
-    "/home/et12alumno/Escritorio/zapateria/Core/Core.csproj": {
+    "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Escritorio/zapateria/Core/Core.csproj",
+        "projectUniqueName": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\Core.csproj",
         "projectName": "Core",
-        "projectPath": "/home/et12alumno/Escritorio/zapateria/Core/Core.csproj",
-        "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Escritorio/zapateria/Core/obj/",
+        "projectPath": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\Core.csproj",
+        "packagesPath": "C:\\Users\\Noxie-PC\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/et12alumno/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Noxie-PC\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -39,7 +38,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
@@ -60,7 +59,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -338,31 +337,30 @@
         }
       }
     },
-    "/home/et12alumno/Escritorio/zapateria/Service/Service.csproj": {
+    "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Service\\Service.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/et12alumno/Escritorio/zapateria/Service/Service.csproj",
+        "projectUniqueName": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Service\\Service.csproj",
         "projectName": "Service",
-        "projectPath": "/home/et12alumno/Escritorio/zapateria/Service/Service.csproj",
-        "packagesPath": "/home/et12alumno/.nuget/packages/",
-        "outputPath": "/home/et12alumno/Escritorio/zapateria/Service/obj/",
+        "projectPath": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Service\\Service.csproj",
+        "packagesPath": "C:\\Users\\Noxie-PC\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Service\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/et12alumno/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\Noxie-PC\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "/home/et12alumno/Escritorio/zapateria/Core/Core.csproj": {
-                "projectPath": "/home/et12alumno/Escritorio/zapateria/Core/Core.csproj"
+              "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\Core.csproj": {
+                "projectPath": "C:\\Users\\Noxie-PC\\Desktop\\zapateria\\Core\\Core.csproj"
               }
             }
           }
@@ -377,7 +375,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net10.0": {
@@ -408,7 +406,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

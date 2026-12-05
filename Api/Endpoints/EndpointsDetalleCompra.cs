@@ -22,13 +22,5 @@ public static class EndpointsDetalleCompra
                 ? Results.Ok(resultado.Data)
                 : Results.NotFound(resultado.Message);
         });
-
-        app.MapPost("/detalleCompra", (Compra compra, ICompra service) =>
-        {
-            var resultado = service.AltaCompra(compra);
-            return resultado.Success
-                ? Results.Created("/detalleCompra", resultado.Data)
-                : Results.BadRequest(resultado);
-        });
     }
 }
