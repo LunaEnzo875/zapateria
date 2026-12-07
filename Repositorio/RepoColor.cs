@@ -24,13 +24,13 @@ public class RepoColor : Repo, IRepoColor
     }
 
     private static readonly string _altaColor 
-    = @"INSERT INTO Color (idColor, nombre)
-    VALUES (@idColor, @Nombre);";
+    = @"INSERT INTO Color (nombre)
+        VALUES (@Nombre);
+        SELECT LAST_INSERT_ID();";
 
     public void AltaColor(Color color)
     {
-        _conexion.Execute(_altaColor, new { 
-            color.idColor,
+        color.idColor = _conexion.ExecuteScalar<int>(_altaColor, new { 
             Nombre = color.nombre
          });
     }

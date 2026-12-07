@@ -1,21 +1,30 @@
 using Core.Entidades;
-using Core.Dto;
 using Core.IRepositorio;
 using calzadosIService;
-using FluentValidation; 
+using Service.Validacion;
 
 namespace ServiceZapatos;
 
 public class ServiceColor : IColorService
 {
     readonly IRepoColor _IColor;
-    public ServiceColor (IRepoColor IColor)
+    readonly ValidadorColor _validadorColor;
+
+    public ServiceColor(IRepoColor IColor, ValidadorColor validadorColor)
     {
         _IColor = IColor;
+        _validadorColor = validadorColor;
     }
 
     public Result<Color> AltaColor(Color color)
     {
+        var validacion = _validadorColor.Validate(color);
+        if (!validacion.IsValid)
+        {
+            var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
+            return Result<Color>.BadRequest($"Error de validación: {errores}");
+        }
+
         _IColor.AltaColor(color);
         return Result<Color>.Created(color);
     }
@@ -29,5 +38,4 @@ public class ServiceColor : IColorService
             ? Result<Color>.NotFound($"No se encontró el color con id {idColor}")
             : Result<Color>.Ok(color);
     }
-
 }

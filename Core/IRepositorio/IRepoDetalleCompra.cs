@@ -5,5 +5,5 @@ namespace Core.IRepositorio;
 public interface IRepoDetalleCompra
 {
     IEnumerable<DetalleCompraDto> GetDetalleCompra();
-    DetalleCompra? DetalleDetCompra(int idDetalleCompra);
+    IEnumerable<DetalleCompra> DetalleDetCompra(int numeroCompra);
 }

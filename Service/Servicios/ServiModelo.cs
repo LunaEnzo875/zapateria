@@ -2,20 +2,31 @@ using Core.Entidades;
 using Core.Dto;
 using Core.IRepositorio;
 using calzadosIService;
-using FluentValidation; 
+using Service.Validacion;
 
 namespace ServiceZapatos;
 
 public class ServiModelo : IModeloService
 {
     private readonly IRepoModelo _repoModelo;
+    private readonly IRepoFabricante _repoFabricante;
+    private readonly IRepoPais _repoPais;
+    private readonly ValidadorModelo _validadorModelo;
 
-    public ServiModelo(IRepoModelo repoModelo)
+    public ServiModelo(
+        IRepoModelo repoModelo,
+        IRepoFabricante repoFabricante,
+        IRepoPais repoPais,
+        ValidadorModelo validadorModelo)
     {
         _repoModelo = repoModelo;
+        _repoFabricante = repoFabricante;
+        _repoPais = repoPais;
+        _validadorModelo = validadorModelo;
     }
 
-    public Result<IEnumerable<ModeloDto>> GetModelo() => Result<IEnumerable<ModeloDto>>.Ok(_repoModelo.GetModelo());
+    public Result<IEnumerable<ModeloDto>> GetModelo() =>
+        Result<IEnumerable<ModeloDto>>.Ok(_repoModelo.GetModelo());
 
     public Result<ModeloDto> DetalleModelo(int idModelo)
     {
@@ -29,34 +40,56 @@ public class ServiModelo : IModeloService
     {
         var nuevoModelo = new ModeloDto
         {
-            idModelo = modelo.idModelo,
             idFabricante = modelo.idFabricante,
             Nombre = modelo.nombre,
-            idPaisOrigen = modelo.idPaisOrigen,
+            idPaisOrigen = modelo.idPaisOrigen
         };
+
+        var validacion = _validadorModelo.Validate(nuevoModelo);
+        if (!validacion.IsValid)
+        {
+            var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
+            return Result<ModeloDto>.BadRequest($"Error de validación: {errores}");
+        }
+
+        if (_repoFabricante.DetalleFabricante(modelo.idFabricante) is null)
+            return Result<ModeloDto>.NotFound($"No se encontró el fabricante con id {modelo.idFabricante}");
+
+        if (_repoPais.DetallePais(modelo.idPaisOrigen) is null)
+            return Result<ModeloDto>.NotFound($"No se encontró el país con id {modelo.idPaisOrigen}");
 
         _repoModelo.AltaModelo(nuevoModelo);
         return Result<ModeloDto>.Created(nuevoModelo);
     }
 
-
-    
-
-    Result<IEnumerable<ModeloDto>> IModeloService.RankingModelo(int idFabricante, int idPaisOrigen, int CantidadOpinion = 1)
+    public Result<RankingResponse> RankingModelo(int? fabricanteId, string? pais, int minOpiniones, string orden, int limit, int offset)
     {
-    if (idFabricante <= 0)
-        return Result<IEnumerable<ModeloDto>>.BadRequest("El id del fabricante no es válido");
+        if (minOpiniones < 1)
+            return Result<RankingResponse>.BadRequest("min_opiniones debe ser al menos 1");
 
-    if (idPaisOrigen <= 0)
-        return Result<IEnumerable<ModeloDto>>.BadRequest("El id del país no es válido");
+        string direccion = orden.ToLowerInvariant() switch
+        {
+            "asc" => "ASC",
+            "desc" => "DESC",
+            _ => ""
+        };
 
-    if (CantidadOpinion < 1)
-        return Result<IEnumerable<ModeloDto>>.BadRequest("La cantidad mínima de opiniones debe ser al menos 1");
+        if (direccion.Length == 0)
+            return Result<RankingResponse>.BadRequest("orden debe ser 'asc' o 'desc'");
 
-    var ranking = _repoModelo.RankingModelo(idFabricante, idPaisOrigen, CantidadOpinion).ToList();
+        if (limit < 1)
+            return Result<RankingResponse>.BadRequest("limit debe ser mayor que 0");
 
-    return ranking.Count == 0
-        ? Result<IEnumerable<ModeloDto>>.NotFound("No hay modelos que cumplan con el mínimo de opiniones")
-        : Result<IEnumerable<ModeloDto>>.Ok(ranking);
+        if (offset < 0)
+            return Result<RankingResponse>.BadRequest("offset no puede ser negativo");
+
+        int total = _repoModelo.ContarRanking(fabricanteId, pais, minOpiniones);
+        var items = _repoModelo.RankingModelo(fabricanteId, pais, minOpiniones, direccion, limit, offset).ToList();
+
+        return Result<RankingResponse>.Ok(new RankingResponse
+        {
+            total = total,
+            items = items
+        });
     }
 }

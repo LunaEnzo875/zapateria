@@ -18,10 +18,10 @@ public class RepoDetalleCompra : Repo, IRepoDetalleCompra
     public IEnumerable<DetalleCompraDto> GetDetalleCompra() => _conexion.Query<DetalleCompraDto>(_DetCompra);
 
 
-    private static readonly string _detalleDetCompra = "SELECT * FROM DetalleCompra WHERE idDetalleCompra = @idDetalleCompra";
-    public DetalleCompra? DetalleDetCompra(int idDetalleCompra)
+    private static readonly string _detalleDetCompra = "SELECT * FROM DetalleCompra WHERE numeroCompra = @numeroCompra";
+    public IEnumerable<DetalleCompra> DetalleDetCompra(int numeroCompra)
     {
-        return _conexion.QuerySingleOrDefault<DetalleCompra?>(_detalleDetCompra, new { idDetalleCompra });
+        return _conexion.Query<DetalleCompra>(_detalleDetCompra, new { numeroCompra });
     }
 
 }

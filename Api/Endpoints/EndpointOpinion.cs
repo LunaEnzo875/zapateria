@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json.Serialization;
 using Core.Entidades;
 using calzadosIService;
+using calzadosExtension;
 
 namespace Api.Endpoints;
 
@@ -15,17 +16,7 @@ public static class EndpointOpinion
                 return Results.BadRequest(new { message = "cliente_dni debe ser un DNI numérico" });
 
             var opinion = new Opinion(dni, id, DateTime.Now, request.Descripcion ?? string.Empty, request.Nota);
-            var resultado = service.AltaOpinion(opinion);
-
-            return resultado.ResultType switch
-            {
-                calzadosResult.TiposResult.Created => Results.Created(
-                    $"/modelos/{id}/opiniones/{dni}/{resultado.Data!.fechaHora:O}", resultado.Data),
-                calzadosResult.TiposResult.NotFound => Results.NotFound(new { message = resultado.Message }),
-                calzadosResult.TiposResult.Forbidden => Results.StatusCode(StatusCodes.Status403Forbidden),
-                calzadosResult.TiposResult.Conflict => Results.Conflict(new { message = resultado.Message }),
-                _ => Results.BadRequest(new { message = resultado.Message })
-            };
+            return service.AltaOpinion(opinion).ToMinimalResult();
         });
     }
 }

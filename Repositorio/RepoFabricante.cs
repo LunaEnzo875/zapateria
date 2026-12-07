@@ -15,12 +15,13 @@ public class RepoFabricante : Repo, IRepoFabricante
         this._ado = _ado;
     }
 
-    private static readonly string _altaFabricante = @"INSERT INTO Fabricante (idFabricante, NombreFab)
-    VALUES (@idFabricante, @NombreFab);";
+    private static readonly string _altaFabricante = @"INSERT INTO Fabricante (NombreFab)
+    VALUES (@NombreFab);
+    SELECT LAST_INSERT_ID();";
 
     public void AltaFabricante(Fabricante fabricante)
     {
-        _conexion.Execute(_altaFabricante, new { fabricante.idFabricante, fabricante.NombreFab });
+        fabricante.idFabricante = _conexion.ExecuteScalar<int>(_altaFabricante, new { fabricante.NombreFab });
     }
 
     private static readonly string _detalleFabricante = "SELECT * FROM Fabricante WHERE idFabricante = @idFabricante";

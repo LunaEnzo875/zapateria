@@ -1,5 +1,7 @@
+using Core.Dto;
 using Core.Entidades;
 using Core.IService;
+using calzadosExtension;
 
 namespace Api.Endpoints;
 
@@ -8,27 +10,15 @@ public static class EndpointPais
 	public static void MapEndpointsPais(this WebApplication app)
 	{
 		app.MapGet("/paises", (IPais service) =>
-		{
-			var resultado = service.GetPais();
-			return resultado.Success
-				? Results.Ok(resultado.Data)
-				: Results.NotFound(resultado);
-		});
+			service.GetPais().ToMinimalResult());
 
 		app.MapGet("/paises/{idPais:int}", (int idPais, IPais service) =>
-		{
-			var resultado = service.DetallePais(idPais);
-			return resultado.Success
-				? Results.Ok(resultado.Data)
-				: Results.NotFound(resultado);
-		});
+			service.DetallePais(idPais).ToMinimalResult());
 
-		app.MapPost("/paises", (Pais pais, IPais service) =>
+		app.MapPost("/paises", (PaisRequest request, IPais service) =>
 		{
-			var resultado = service.AltaPais(pais);
-			return resultado.Success
-				? Results.Created($"/paises/{resultado.Data!.idPais}", resultado.Data)
-				: Results.BadRequest(resultado);
+			var pais = new Pais { Nombre = request.Nombre };
+			return service.AltaPais(pais).ToMinimalResult();
 		});
 	}
 }

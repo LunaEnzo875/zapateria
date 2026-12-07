@@ -7,5 +7,6 @@ public interface IRepoModelo
     IEnumerable<ModeloDto> GetModelo();
     ModeloDto? DetalleModelo(int idModelo);
     void AltaModelo(ModeloDto modelo);
-    IEnumerable<ModeloDto> RankingModelo(int idFabricante, int idPais,int CantidadOpinion);
+    int ContarRanking(int? fabricanteId, string? pais, int minOpiniones);
+    IEnumerable<RankingModeloDto> RankingModelo(int? fabricanteId, string? pais, int minOpiniones, string orden, int limit, int offset);
 }

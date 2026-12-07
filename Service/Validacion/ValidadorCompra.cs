@@ -1,31 +1,25 @@
 using FluentValidation;
 using Core.Dto;
-using Core.IRepositorio;
 
 namespace Service.Validacion;
 
-    public class ValidadorCompra : AbstractValidator<CompraDto>
-    {
-
+public class ValidadorCompra : AbstractValidator<CompraRequest>
+{
     public ValidadorCompra()
     {
-       
+        RuleFor(x => x.dni)
+            .GreaterThan(0).WithMessage("El dni debe ser mayor que 0");
 
-        RuleFor(x => x.idModelo)
-            .NotEmpty().WithMessage("El id del modelo es obligatorio")
-            .GreaterThan(0).WithMessage("El id del modelo debe ser mayor que 0");
+        RuleFor(x => x.items)
+            .NotEmpty().WithMessage("La compra debe tener al menos un ítem");
 
-        RuleFor(x => x.talle)
-            .NotEmpty().WithMessage("El talle es obligatorio")
-            .GreaterThan(0).WithMessage("El talle debe ser mayor que 0");
+        RuleForEach(x => x.items).ChildRules(item =>
+        {
+            item.RuleFor(i => i.idZapatilla)
+                .GreaterThan(0).WithMessage("El idZapatilla debe ser mayor que 0");
 
-        RuleFor(x => x.idZapatilla)
-            .NotEmpty().WithMessage("El id de la zapatilla es obligatorio")
-            .GreaterThan(0).WithMessage("El id de la zapatilla debe ser mayor que 0");
-                
-        RuleFor(x => x.cantidad)
-            .NotEmpty().WithMessage("La cantidad es obligatoria")
-            .GreaterThan(0).WithMessage("La cantidad debe ser mayor que 0");
-        }  
+            item.RuleFor(i => i.cantidad)
+                .GreaterThan(0).WithMessage("La cantidad debe ser mayor que 0");
+        });
     }
-  
+}

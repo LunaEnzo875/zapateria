@@ -1,23 +1,16 @@
 using FluentValidation;
-using Core.Dto;
-using Core.IRepositorio;
-using System.Data;
-
+using Core.Entidades;
 
 namespace Service.Validacion;
-public class ValidadorOpinion : AbstractValidator<OpinionDto>
-{
-    private readonly IRepoOpinion _repoOpinion;
-    
-    public ValidadorOpinion (IRepoOpinion repoOpinion )
-    {
-        _repoOpinion = repoOpinion;
 
-        RuleFor(p => p.descripcion)
-        .MaximumLength(450).WithMessage("El nombre debe tener como máximo 450 caracteres.");
-    
-        RuleFor(p => p.fechaHora)
-        .NotEmpty().WithMessage("La fecha es obligatoria.")
-        .Must(date => date > DateTime.UtcNow).WithMessage("La fecha de la funcion debe ser posterior a la fecha actual.");
+public class ValidadorOpinion : AbstractValidator<Opinion>
+{
+    public ValidadorOpinion()
+    {
+        RuleFor(o => o.puntaje)
+            .InclusiveBetween(0, 5).WithMessage("La nota debe estar entre 0 y 5");
+
+        RuleFor(o => o.descripcion)
+            .MaximumLength(45).WithMessage("La descripción no puede superar los 45 caracteres");
     }
 }

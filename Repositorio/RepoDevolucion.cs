@@ -37,9 +37,4 @@ public class RepoDevolucion : Repo, IRepoDevolucion
     = "SELECT * FROM Devolucion";
 
     public IEnumerable<DevolucionDto> GetDevolucion() => _conexion.Query<DevolucionDto>(_Devol);
-
-    public void AltaDevolucion(object razonDevolucion)
-    {
-        throw new NotImplementedException();
-    }
 }

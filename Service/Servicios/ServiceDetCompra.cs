@@ -29,12 +29,13 @@ public class ServiceDetCom : IDetallleCompraService
     public Result<IEnumerable<DetalleCompraDto>> GetDetallleCompra()
     => Result<IEnumerable<DetalleCompraDto>>.Ok(repoDetalleCompra.GetDetalleCompra());
 
-    public Result<DetalleCompraDto> DetCompra(int numeroCompra)
+    public Result<IEnumerable<DetalleCompraDto>> DetCompra(int numeroCompra)
     {
-    var detalle = repoDetalleCompra.DetalleDetCompra(numeroCompra);
-    return detalle is null
-        ? Result<DetalleCompraDto>.NotFound($"No se encontró la compra {numeroCompra}")
-        : Result<DetalleCompraDto>.Ok(ToDto(detalle));
+        var detalle = repoDetalleCompra.DetalleDetCompra(numeroCompra).ToList();
+        if (detalle.Count == 0)
+            return Result<IEnumerable<DetalleCompraDto>>.NotFound($"No se encontraron ítems para la compra {numeroCompra}");
+
+        return Result<IEnumerable<DetalleCompraDto>>.Ok(detalle.Select(ToDto));
     }
     
 }

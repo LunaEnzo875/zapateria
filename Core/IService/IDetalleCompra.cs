@@ -6,5 +6,5 @@ namespace calzadosIService;
 public interface IDetallleCompraService
 {
     Result<IEnumerable<DetalleCompraDto>> GetDetallleCompra();
-    Result<DetalleCompraDto> DetCompra(int numeroCompra);
+    Result<IEnumerable<DetalleCompraDto>> DetCompra(int numeroCompra);
 }

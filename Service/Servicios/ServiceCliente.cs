@@ -1,6 +1,5 @@
 using Core.IRepositorio;
 using Core.Dto;
-using Core.IService;
 using Core.Entidades;
 using calzadosIService;
 using Service.Validacion;
@@ -11,10 +10,11 @@ public class ServiceCliente : IClienteService
 {
     readonly IRepoCliente _ICliente;
     readonly ValidadorCliente _validadorCliente;
-    public ServiceCliente(IRepoCliente ICliente,ValidadorCliente IValidadorCliente)
+
+    public ServiceCliente(IRepoCliente ICliente, ValidadorCliente validadorCliente)
     {
         _ICliente = ICliente;
-        _validadorCliente = IValidadorCliente;
+        _validadorCliente = validadorCliente;
     }
 
     private static ClienteDto ToDto(Cliente C) => new ClienteDto
@@ -27,13 +27,14 @@ public class ServiceCliente : IClienteService
         nacimiento = C.nacimiento
     };
 
-    Result<IEnumerable<ClienteDto>> IClienteService.GetClientes() => Result<IEnumerable<ClienteDto>>.Ok(_ICliente.GetClientes().Select(ToDto));
-    
+    public Result<IEnumerable<ClienteDto>> GetClientes() =>
+        Result<IEnumerable<ClienteDto>>.Ok(_ICliente.GetClientes().Select(ToDto));
+
     public Result<ClienteDto> DetalleCliente(int idCliente)
     {
         var cliente = _ICliente.DetalleCliente(idCliente);
         if (cliente is null)
-        return Result<ClienteDto>.NotFound($"No se encontró el cliente con id {idCliente}");
+            return Result<ClienteDto>.NotFound($"No se encontró el cliente con id {idCliente}");
         return Result<ClienteDto>.Ok(ToDto(cliente));
     }
 
@@ -47,19 +48,19 @@ public class ServiceCliente : IClienteService
             return Result<ClienteDto>.BadRequest($"Error de validación: {errores}");
         }
 
-        _ICliente.AltaCliente(cliente);
-        return Result<ClienteDto>.Created(new ClienteDto
-        {
-            idCliente = cliente.idCliente,
-            Dni = cliente.dni,
-            Nombre = cliente.nombre,
-            apellido = cliente.apellido,
-            Correo = cliente.correo
-        });
+        if (_ICliente.ExisteDni(cliente.dni))
+            return Result<ClienteDto>.Conflict("El Dni ya existe en la base de datos");
+
+        cliente.idCliente = _ICliente.AltaCliente(cliente);
+        return Result<ClienteDto>.Created(ToDto(cliente));
     }
 
-   public Result<ClienteDto> UpdateCliente(Cliente cliente, int id)
+    public Result<ClienteDto> UpdateCliente(Cliente cliente, int id)
     {
+        var existente = _ICliente.DetalleCliente(id);
+        if (existente is null)
+            return Result<ClienteDto>.NotFound($"No se encontró el cliente con id {id}");
+
         var dto = ToDto(cliente);
         var validacion = _validadorCliente.Validate(dto);
         if (!validacion.IsValid)
@@ -68,15 +69,11 @@ public class ServiceCliente : IClienteService
             return Result<ClienteDto>.BadRequest($"Error de validación: {errores}");
         }
 
+        if (cliente.dni != existente.dni && _ICliente.ExisteDni(cliente.dni))
+            return Result<ClienteDto>.Conflict("El Dni ya existe en la base de datos");
+
         _ICliente.UpdateCliente(cliente, id);
-        return Result<ClienteDto>.Ok(new ClienteDto
-        {
-            idCliente = cliente.idCliente,
-            Dni = cliente.dni,
-            Nombre = cliente.nombre,
-            apellido = cliente.apellido,
-            Correo = cliente.correo
-        });
+        cliente.idCliente = id;
+        return Result<ClienteDto>.Ok(ToDto(cliente));
     }
-    
 }

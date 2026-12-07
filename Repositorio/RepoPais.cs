@@ -30,12 +30,12 @@ public class RepoPais :Repo, IRepoPais
         }
 
         private static readonly string _queryAltaPais
-            = @"INSERT INTO Pais (idPais,nombre) VALUES (@idPais,@nombre)";
+            = @"INSERT INTO Pais (nombre) VALUES (@Nombre);
+                SELECT LAST_INSERT_ID();";
         public Pais? AltaPais(Pais pais)
         {
-            _conexion.Execute(_queryAltaPais, new
+            pais.idPais = _conexion.ExecuteScalar<int>(_queryAltaPais, new
             {
-                pais.idPais,
                 pais.Nombre
             });
             return DetallePais(pais.idPais);

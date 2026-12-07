@@ -1,8 +1,7 @@
-using Core.Entidades;
 using Core.Dto;
-using Core.IService;
-using Core.IRepositorio;
+using Core.Entidades;
 using calzadosIService;
+using calzadosExtension;
 
 namespace Api.Endpoints;
 
@@ -10,18 +9,36 @@ public static class EndpointsCliente
 {
     public static void MapEndpointsCliente(this WebApplication app)
     {
-        app.MapPost("/clientes", (Cliente cliente, IClienteService service) =>
+        app.MapGet("/clientes", (IClienteService service) =>
+            service.GetClientes().ToMinimalResult());
+
+        app.MapGet("/clientes/{idCliente:int}", (int idCliente, IClienteService service) =>
+            service.DetalleCliente(idCliente).ToMinimalResult());
+
+        app.MapPost("/clientes", (ClienteRequest request, IClienteService service) =>
         {
-            var resultado = service.AltaCliente(cliente);
-            return resultado.Success
-                ? Results.Created($"/clientes/{resultado.Data!.idCliente}", resultado.Data)
-                : Results.BadRequest(resultado);
+            var cliente = new Cliente
+            {
+                dni = request.dni,
+                nombre = request.nombre,
+                apellido = request.apellido,
+                nacimiento = request.nacimiento,
+                correo = request.correo
+            };
+            return service.AltaCliente(cliente).ToMinimalResult();
         });
 
-        app.MapGet("/clientes", (IClienteService service) =>
+        app.MapPut("/clientes/{idCliente:int}", (int idCliente, ClienteRequest request, IClienteService service) =>
         {
-            var clientes = service.GetClientes();
-            return Results.Ok(clientes);
+            var cliente = new Cliente
+            {
+                dni = request.dni,
+                nombre = request.nombre,
+                apellido = request.apellido,
+                nacimiento = request.nacimiento,
+                correo = request.correo
+            };
+            return service.UpdateCliente(cliente, idCliente).ToMinimalResult();
         });
     }
 }

@@ -42,6 +42,9 @@ public class Result<T>
 
     public static Result<T> BadRequest(string message)
     => new(false, TiposResult.BadRequest, default, message);
+
+    public static Result<T> UnprocessableEntity(string message)
+        => new(false, TiposResult.Unprocessable_Entity, default, message);
     
     public static Result<T> File(byte[]? bytes)
         => new(true, TiposResult.File, default, default, default, bytes);

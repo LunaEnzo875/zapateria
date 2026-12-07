@@ -2,20 +2,15 @@ namespace Core.Entidades;
 
 public class Compra
 {
-    public int numeroCompra {get; set;}
-    public int idModelo {get; set;}
-    public int talle {get; set;}
-    public int idZapatilla {get; set;}
-    public int precioUnitario {get; set;}
-    public int cantidad {get; set;}
+    public int numeroCompra { get; set; }
+    public int dni { get; set; }
+    public DateTime fechaHora { get; set; }
 
-    public Compra (int numeroCompra,int idModelo,int talle,int idZapatilla,int precioUnitario,int cantidad)
+    public Compra() { }
+
+    public Compra(int dni, DateTime fechaHora)
     {
-        this.numeroCompra=numeroCompra;
-        this.idModelo=idModelo;
-        this.talle=talle;
-        this.idZapatilla=idZapatilla;
-        this.precioUnitario=precioUnitario;
-        this.cantidad=cantidad;
+        this.dni = dni;
+        this.fechaHora = fechaHora;
     }
 }

@@ -1,5 +1,7 @@
+using Core.Dto;
 using Core.Entidades;
 using calzadosIService;
+using calzadosExtension;
 
 namespace Api.Endpoints;
 
@@ -8,27 +10,15 @@ public static class EndpointsColor
     public static void MapEndpointsColor(this WebApplication app)
     {
         app.MapGet("/colores", (IColorService service) =>
-        {
-            var resultado = service.GetColor();
-            return resultado.Success
-                ? Results.Ok(resultado.Data)
-                : Results.NotFound(resultado);
-        });
+            service.GetColor().ToMinimalResult());
 
         app.MapGet("/colores/{idColor:int}", (int idColor, IColorService service) =>
-        {
-            var resultado = service.DetalleColor(idColor);
-            return resultado.Success
-                ? Results.Ok(resultado.Data)
-                : Results.NotFound(resultado);
-        });
+            service.DetalleColor(idColor).ToMinimalResult());
 
-        app.MapPost("/colores", (Color color, IColorService service) =>
+        app.MapPost("/colores", (ColorRequest request, IColorService service) =>
         {
-            var resultado = service.AltaColor(color);
-            return resultado.Success
-                ? Results.Created($"/colores/{resultado.Data!.idColor}", resultado.Data)
-                : Results.BadRequest(resultado);
+            var color = new Color { nombre = request.nombre };
+            return service.AltaColor(color).ToMinimalResult();
         });
     }
 }

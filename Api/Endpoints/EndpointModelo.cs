@@ -1,5 +1,7 @@
+using Core.Dto;
 using Core.Entidades;
 using calzadosIService;
+using calzadosExtension;
 
 namespace Api.Endpoints;
 
@@ -8,40 +10,30 @@ public static class EndpointsModelo
     public static void MapEndpointsModelo(this WebApplication app)
     {
         app.MapGet("/modelos", (IModeloService service) =>
-        {
-            var resultado = service.GetModelo();
-            return resultado.Success
-                ? Results.Ok(resultado.Data)
-                : Results.NotFound(resultado);
-        });
+            service.GetModelo().ToMinimalResult());
 
         app.MapGet("/modelos/{idModelo:int}", (int idModelo, IModeloService service) =>
-        {
-            var resultado = service.DetalleModelo(idModelo);
-            return resultado.Success
-                ? Results.Ok(resultado.Data)
-                : Results.NotFound(resultado);
-        });
+            service.DetalleModelo(idModelo).ToMinimalResult());
 
         app.MapGet("/modelos/ranking", (
             IModeloService service,
-            int idFabricante,
-            int idPaisOrigen,
-            int cantidadOpinion = 1) =>
-        {
-            var resultado = service.RankingModelo(idFabricante, idPaisOrigen, cantidadOpinion);
-            return resultado.Success
-                ? Results.Ok(resultado.Data)
-                : Results.NotFound(resultado);
-        });
+            int? fabricante_id = null,
+            string? pais = null,
+            int min_opiniones = 1,
+            string orden = "desc",
+            int limit = 20,
+            int offset = 0) =>
+            service.RankingModelo(fabricante_id, pais, min_opiniones, orden, limit, offset).ToMinimalResult());
 
-        app.MapPost("/modelos", (Modelo modelo, IModeloService service) =>
+        app.MapPost("/modelos", (ModeloRequest request, IModeloService service) =>
         {
-            var resultado = service.AltaModelo(modelo);
-            return resultado.Success
-                ? Results.Created($"/modelos/{resultado.Data!.idModelo}", resultado.Data)
-                : Results.BadRequest(resultado);
+            var modelo = new Modelo
+            {
+                idFabricante = request.idFabricante,
+                nombre = request.nombre,
+                idPaisOrigen = request.idPaisOrigen
+            };
+            return service.AltaModelo(modelo).ToMinimalResult();
         });
-
     }
 }

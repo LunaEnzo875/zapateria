@@ -1,18 +1,19 @@
 using Core.IRepositorio;
-using Core.Dto;
 using Core.IService;
 using Core.Entidades;
-using calzadosIService;
-using FluentValidation; 
+using Service.Validacion;
 
 namespace ServiceZapatos;
+
 public class ServicePais : IPais
 {
     private readonly IRepoPais _repositorioPais;
+    private readonly ValidacionPais _validadorPais;
 
-    public ServicePais(IRepoPais repoPais)
+    public ServicePais(IRepoPais repoPais, ValidacionPais validadorPais)
     {
         _repositorioPais = repoPais;
+        _validadorPais = validadorPais;
     }
 
     public Result<IEnumerable<Pais>> GetPais() => Result<IEnumerable<Pais>>.Ok(_repositorioPais.GetPaises());
@@ -27,7 +28,14 @@ public class ServicePais : IPais
 
     public Result<Pais> AltaPais(Pais pais)
     {
-        _repositorioPais.AltaPais(pais);
-        return Result<Pais>.Created(pais);
+        var validacion = _validadorPais.Validate(pais);
+        if (!validacion.IsValid)
+        {
+            var errores = string.Join(", ", validacion.Errors.Select(e => e.ErrorMessage));
+            return Result<Pais>.BadRequest($"Error de validación: {errores}");
+        }
+
+        var paisCreado = _repositorioPais.AltaPais(pais);
+        return Result<Pais>.Created(paisCreado ?? pais);
     }
 }
